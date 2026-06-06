@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  
+  --color-midnight: var(--midnight);
+  --color-on-midnight: var(--on-midnight);
+
+  --color-copper: var(--copper);
+  --color-on-copper: var(--on-copper);
+}
+
+:root {
+  --surface: #f9f9f9;
+  --surface-container: #ffffff;
+  --on-surface: #1a1c1c;
+  --on-surface-muted: #44474d;
+  
+  --primary: #000000;
+  --on-primary: #ffffff;
+  
+  --midnight: #0d1c32;
+  --on-midnight: #f9f9f9;
+
+  --copper: #7b5800;
+  --on-copper: #ffffff;
+}
+
+.dark {
+  --surface: #121212;
+  --surface-container: #1e1e1e;
+  --on-surface: #ffffff;
+  --on-surface-muted: #a0a0a0;
+  
+  --primary: #ffffff;
+  --on-primary: #000000;
+  
+  --midnight: #1a2a42;
+  --on-midnight: #ffffff;
+
+  --copper: #f7bd48;
+  --on-copper: #271900;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.form-input {
+  @apply w-full bg-transparent border-b border-on-surface-muted/30 py-3 text-on-surface placeholder:text-on-surface-muted/50 focus:outline-none focus:border-copper transition-colors duration-300;
+}
+
